@@ -2,6 +2,7 @@ from pathlib import Path
 from typing import Literal
 from urllib.parse import urlsplit
 from io import BytesIO
+import os, base64, binascii, secrets
 import qrcode
 from fastapi import FastAPI,HTTPException,Request
 from fastapi.responses import HTMLResponse,Response
@@ -14,7 +15,28 @@ app=FastAPI(title="RestoreFirst AI 4")
 ROOT=Path(__file__).resolve().parents[1]
 @app.middleware("http")
 async def no_cache(request,call_next):
+    password=os.environ.get("RESTOREFIRST_DEMO_PASSWORD","")
+    if request.url.path!="/health":
+        if os.environ.get("RESTOREFIRST_REQUIRE_AUTH")=="1" and not password:
+            return Response("Demo access has not been configured.",status_code=503)
+        if password:
+            header=request.headers.get("Authorization","")
+            try:
+                scheme, token=header.split(" ",1)
+                supplied=base64.b64decode(token,validate=True)
+                valid=scheme.lower()=="basic" and secrets.compare_digest(supplied,("judge:"+password).encode("utf-8"))
+            except (ValueError,binascii.Error):
+                valid=False
+            if not valid:
+                return Response("Enter the evaluator demo credentials.",status_code=401,
+                                headers={"WWW-Authenticate":'Basic realm="RestoreFirst evaluator demo", charset="UTF-8"', "Cache-Control":"no-store"})
+    if password and request.method not in ("GET","HEAD","OPTIONS"):
+        origin=request.headers.get("Origin")
+        if request.headers.get("Sec-Fetch-Site")=="cross-site" or (origin and urlsplit(origin).netloc!=request.headers.get("Host")):
+            return Response("Cross-site exercise updates are forbidden.",status_code=403)
     response=await call_next(request);response.headers["Cache-Control"]="no-store, max-age=0";return response
+@app.get("/health",include_in_schema=False)
+def health():return {"status":"ok"}
 def asset_check(id):
     if id not in store.get_state()["reports"]:raise HTTPException(404,"Unknown asset")
 @app.get("/",response_class=HTMLResponse)

@@ -1,0 +1,18 @@
+{
+  "algorithm": "Gradient boosting median regression",
+  "training_rows": 4520,
+  "holdout_rows": 2263,
+  "holdout_period": "2020\u20132023",
+  "training_period": "1967\u20132019",
+  "holdout_mae_days": 1.6,
+  "baseline_mae_days": 1.6,
+  "beats_baseline": false,
+  "target": "Historical total flood event duration (days)",
+  "predictors": [
+    "State",
+    "Cause category",
+    "Onset month"
+  ],
+  "source": "IIT Delhi IFI-Impacts v3",
+  "no_live_forecast": true
+}

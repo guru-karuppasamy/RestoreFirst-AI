@@ -1,0 +1,5 @@
+"""Train/evaluate the historical duration model and print reproducible metrics."""
+import json
+from app.predictor import estimator
+if __name__=="__main__":
+    print(json.dumps(estimator().info,indent=2))

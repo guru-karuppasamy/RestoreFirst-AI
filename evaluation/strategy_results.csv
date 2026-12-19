@@ -1,0 +1,21 @@
+﻿case_id,scenario,budget_inr,teams,horizon_h,strategy,weighted_service_hours,available_at_horizon,total_assets,weighted_coverage_pct,repair_cost_inr,remaining_inr,last_repair_completion_h,scheduled_tasks,repair_sequence
+TC01,Standard flood,200000,2,12,Dependency-aware search,216,6,7,92.3,160000,40000,5,2,Main access road | Electrical substation
+TC01,Standard flood,200000,2,12,Lowest cost first,80,1,7,7.7,110000,90000,6,2,Main access road | Drainage pump
+TC01,Standard flood,200000,2,12,Shortest repair first,216,6,7,92.3,160000,40000,5,2,Main access road | Electrical substation
+TC01,Standard flood,200000,2,12,No repairs,60,0,7,0.0,0,200000,,0,
+TC02,Limited budget,110000,2,12,Dependency-aware search,80,1,7,7.7,40000,70000,2,1,Main access road
+TC02,Limited budget,110000,2,12,Lowest cost first,80,1,7,7.7,110000,0,6,2,Main access road | Drainage pump
+TC02,Limited budget,110000,2,12,Shortest repair first,80,1,7,7.7,110000,0,6,2,Main access road | Drainage pump
+TC02,Limited budget,110000,2,12,No repairs,60,0,7,0.0,0,110000,,0,
+TC03,Multiple damaged assets,220000,2,12,Dependency-aware search,168,6,7,92.3,220000,0,8,3,Main access road | Water pumping station | Electrical substation
+TC03,Multiple damaged assets,220000,2,12,Lowest cost first,80,1,7,7.7,170000,50000,4,3,Main access road | Drainage pump | Water pumping station
+TC03,Multiple damaged assets,220000,2,12,Shortest repair first,80,1,7,7.7,170000,50000,4,3,Main access road | Drainage pump | Water pumping station
+TC03,Multiple damaged assets,220000,2,12,No repairs,60,0,7,0.0,0,220000,,0,
+TC04,One repair team,230000,1,12,Dependency-aware search,222,7,7,100.0,230000,0,9,3,Main access road | Electrical substation | Drainage pump
+TC04,One repair team,230000,1,12,Lowest cost first,152,7,7,100.0,230000,0,9,3,Main access road | Drainage pump | Electrical substation
+TC04,One repair team,230000,1,12,Shortest repair first,222,7,7,100.0,230000,0,9,3,Main access road | Electrical substation | Drainage pump
+TC04,One repair team,230000,1,12,No repairs,60,0,7,0.0,0,230000,,0,
+TC05,Inaccessible locations,230000,2,12,Dependency-aware search,60,0,7,0.0,0,230000,,0,
+TC05,Inaccessible locations,230000,2,12,Lowest cost first,60,0,7,0.0,0,230000,,0,
+TC05,Inaccessible locations,230000,2,12,Shortest repair first,60,0,7,0.0,0,230000,,0,
+TC05,Inaccessible locations,230000,2,12,No repairs,60,0,7,0.0,0,230000,,0,

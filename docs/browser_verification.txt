@@ -1,0 +1,18 @@
+Browser verification — Chromium 158 headless, Python 3.12
+Desktop: 1366 x 900. Mobile: 390 x 844.
+PASS: stylesheet rendering and desktop horizontal overflow check.
+PASS: demo load and dynamic infrastructure registration (eighth asset).
+PASS: custom asset QR rendered and decoded to the correct report URL.
+PASS: seven starter QR codes decoded to correct report URLs.
+PASS: mobile inspection form saved custom asset condition and dependency outage; dashboard refresh showed eight confirmed assets.
+PASS: custom asset shown in layered NetworkX graph; access-link toggle available.
+PASS: recovery strategy table displayed all four strategies.
+PASS: simulated plan showed 7/8 available; inaccessible power repair completion disabled.
+PASS: completion of road recorded ₹40,000 and unlocked power repair.
+PASS: completion of power recorded ₹160,000 total and graph showed 7/8 currently available.
+PASS: automatic replanning after each completion; no duplicate charge.
+PASS: increasing total budget to ₹230,000 made 8/8 services available in the plan.
+PASS: JSON download and start blank exercise.
+PASS: no browser JavaScript errors.
+Final automated suite: 20 passing tests.
+Actual phone-to-Windows Wi-Fi/firewall access not tested; use README instructions.

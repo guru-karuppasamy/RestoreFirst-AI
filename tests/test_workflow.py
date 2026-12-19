@@ -181,3 +181,28 @@ def test_larger_search():
     p=simulate(reports,500,2,4,assets)
     assert p["method"]=="Bounded deterministic priority search"
     assert p["spent"]<=500 and p["final"]["available"]<=5 and p["service_hours"]>=max(x["service_hours"] for x in p["strategies"][1:])
+
+def test_hosted_demo_auth(client,monkeypatch):
+    monkeypatch.setenv("RESTOREFIRST_REQUIRE_AUTH","1")
+    assert client.get("/health").status_code==200
+    assert client.get("/").status_code==503
+    monkeypatch.setenv("RESTOREFIRST_DEMO_PASSWORD","test-only-password")
+    assert client.get("/").status_code==401
+    assert client.post("/api/demo").status_code==401
+    assert client.get("/api/state",auth=("judge","incorrect")).status_code==401
+    assert client.get("/api/state",auth=("judge","test-only-password")).status_code==200
+    assert client.get("/report/ROAD-01",auth=("judge","test-only-password")).status_code==200
+    assert client.post("/api/demo",auth=("judge","test-only-password"),headers={"Origin":"https://example.invalid"}).status_code==403
+
+def test_exported_model_matches_fitted():
+    from app.predictor import DurationEstimator, ExportedDurationEstimator, DATA, CAUSES
+    exported=ExportedDurationEstimator()
+    assert len(exported.states)==41
+    assert exported.info["training_rows"]==4520
+    if DATA.exists():
+        fitted=DurationEstimator()
+        assert fitted.info==exported.info
+        for state in fitted.states:
+            for cause in CAUSES:
+                for month in range(1,13):
+                    assert fitted.predict(state,cause,month)==exported.predict(state,cause,month)

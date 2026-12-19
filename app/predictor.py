@@ -5,13 +5,14 @@ from pathlib import Path
 from datetime import datetime
 from statistics import median
 from functools import lru_cache
-import csv, math
+import csv, math, json
 import numpy as np
 from sklearn.ensemble import GradientBoostingRegressor
 from sklearn.preprocessing import OneHotEncoder
 from sklearn.metrics import mean_absolute_error
 
 DATA=Path(__file__).resolve().parents[1]/"data/historical/India_Flood_Inventory_v3.csv"
+EXPORT=Path(__file__).resolve().parents[1]/"data/model_predictions.json"
 CAUSES=["Heavy rain","Flash flood","Storm / cyclone","River overflow / flood","Landslide","Other / unknown"]
 def category(value):
     v=(value or "").lower()
@@ -62,5 +63,20 @@ class DurationEstimator:
         return {"estimate_days":round(p,1),"state_training_rows":self.counts.get(state,0),"metrics":self.info,
                 "interpretation":"Historical event-duration estimate. Not a weather forecast, repair time, or live disaster assessment. Missing current hydrology and asset-damage labels prevent operational use."}
 
+class ExportedDurationEstimator:
+    """Exact rounded predictions of the fitted model for its finite input domain."""
+    def __init__(self):
+        table=json.loads(EXPORT.read_text(encoding="utf-8"))
+        self.states=table["states"]
+        self.info=table["metrics"]
+        self.counts=table["counts"]
+        self.predictions=table["predictions"]
+    def predict(self,state,cause,month):
+        if state not in self.states:raise ValueError("Select a known state.")
+        return {"estimate_days":self.predictions[state][CAUSES.index(cause)][month-1],
+                "state_training_rows":self.counts.get(state,0),"metrics":self.info,
+                "interpretation":"Historical event-duration estimate. Not a weather forecast, repair time, or live disaster assessment. Missing current hydrology and asset-damage labels prevent operational use."}
+
 @lru_cache(maxsize=1)
-def estimator():return DurationEstimator()
+def estimator():
+    return DurationEstimator() if DATA.exists() else ExportedDurationEstimator()
